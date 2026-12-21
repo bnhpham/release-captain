@@ -5,7 +5,9 @@ metadata:
   namespace: {{ .Release.Namespace }}
   annotations: { docuscale/model-version: {{ .Values.llm.modelVersion | quote }} }
 spec:
+  {{- if not .Values.llm.hpa.enabled }} # only render the static "replicas:"" line if HPA is turned off
   replicas: {{ .Values.llm.replicas }}
+  {{- end }}
   selector: { matchLabels: { app: llm } }      # DO NOT CHANGE: selectors can't be edited later
   template:
     metadata: { labels: { app: llm } }

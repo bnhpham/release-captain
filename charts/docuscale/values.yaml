@@ -8,6 +8,11 @@ llm:
   resources:
     requests: { cpu: "2", memory: 4Gi }
     limits:   { cpu: "2", memory: 4Gi }
+  hpa:
+    enabled: true
+    min: 1
+    max: 3
+    cpu: 65 # scale up when average CPU is above 65% of the request (CPU used ÷ CPU requested)
 
 api:
   version: "0.2.0"
