@@ -13,6 +13,7 @@ echo "Before:"; helm history docuscale -n $NS --max 1 || true
 # Only the API changes. The LLM digest comes unchanged from values.yaml
 helm upgrade --install docuscale charts/docuscale -n $NS \
   --set api.digest=$DIGEST --set api.version=$TAG \
+  --force-conflicts \
   --wait --timeout 10m
 
 # Smoke test: send a REAL document through the internal Service, inside the cluster
