@@ -1,0 +1,14 @@
+{{- if .Values.llm.hpa.enabled }}
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: llm, namespace: {{ .Release.Namespace }} }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: llm }
+  minReplicas: {{ .Values.llm.hpa.min }}
+  maxReplicas: {{ .Values.llm.hpa.max }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: {{ .Values.llm.hpa.cpu }} }
+{{- end }}
