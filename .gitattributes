@@ -1,0 +1,2 @@
+# Normalize text files to LF, keep OS-specific scripts intact
+*.sh text eol=lf

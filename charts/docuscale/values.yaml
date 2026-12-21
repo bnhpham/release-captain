@@ -1,0 +1,20 @@
+registry: europe-west1-docker.pkg.dev/project-5e2f3275-ad6e-41b7-bc9/docuscale
+
+llm:
+  modelVersion: qwen25-1.5b-q4km-91cad51
+  digest: sha256:74544ab108ac134b02a78def2137df54cd6b9b12dad9549e18fbd1b8266d41b7
+  replicas: 1
+  port: 8080
+  resources:
+    requests: { cpu: "2", memory: 4Gi }
+    limits:   { cpu: "2", memory: 4Gi }
+
+api:
+  version: "0.2.0"
+  digest: sha256:4aceaa508678d1b313a544bcd43ef445619cc7320b9823a67e61e98af9df9273
+  replicas: 1
+  port: 8080
+  servicePort: 80
+  resources:
+    requests: { cpu: 250m, memory: 256Mi }
+    limits:   { memory: 512Mi }

@@ -1,0 +1,13 @@
+# llama.cpp server (uses the exact llama.cpp version via its digest (sha256:ab99…) instead of the ":server" name because that name can point to a different version tomorrow)
+FROM ghcr.io/ggml-org/llama.cpp@sha256:ab99642c0973d2fd4ba23b8ebfd3431b68f3008fcb2ba0273ef26958828b7131
+
+# Model: Qwen/Qwen2.5-1.5B-Instruct-GGUF @ 91cad51170dc346986eccefdc2dd33a9da36ead9 (Apache-2.0), see model-manifest.json
+LABEL model.repo="Qwen/Qwen2.5-1.5B-Instruct-GGUF" \
+      model.revision="91cad51170dc346986eccefdc2dd33a9da36ead9" \
+      model.sha256="6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e" \
+      model.license="apache-2.0"
+
+COPY models/qwen2.5-1.5b-instruct-q4_k_m.gguf /models/
+
+# The base image's ENTRYPOINT is llama-server; we only pass its arguments.
+CMD ["-m", "/models/qwen2.5-1.5b-instruct-q4_k_m.gguf", "--host", "0.0.0.0", "--port", "8080", "-c", "1024", "-t", "2", "-np", "1"]

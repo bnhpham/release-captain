@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: docuscale, namespace: {{ .Release.Namespace }} }
+spec:
+  replicas: {{ .Values.api.replicas }}
+  selector: { matchLabels: { app: docuscale } }   # DO NOT CHANGE
+  template:
+    metadata: { labels: { app: docuscale } }
+    spec:
+      containers:
+        - name: api
+          image: {{ .Values.registry }}/api@{{ .Values.api.digest }}
+          env:
+            - { name: LLM_URL, value: "http://llm:{{ .Values.llm.port }}" }
+            - { name: APP_VERSION, value: {{ .Values.api.version | quote }} }
+          ports: [{ containerPort: {{ .Values.api.port }} }]
+          resources: {{- toYaml .Values.api.resources | nindent 12 }}
+          readinessProbe:
+            httpGet: { path: /health, port: {{ .Values.api.port }} }
+          livenessProbe:
+            httpGet: { path: /health, port: {{ .Values.api.port }} }
+            periodSeconds: 30
+---
+apiVersion: v1
+kind: Service
+metadata: { name: docuscale, namespace: {{ .Release.Namespace }} }
+spec:
+  selector: { app: docuscale }
+  ports: [{ port: {{ .Values.api.servicePort }}, targetPort: {{ .Values.api.port }} }]

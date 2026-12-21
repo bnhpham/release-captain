@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+*-key.json
+credentials*.json
+kubeconfig*
+*.pem
+
+# Editors / OS / tools
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.claude/
+
+# Model weights (1 GB, traced via model-manifest.json instead)
+models/
+*.gguf
+
+# Helm build output
+charts/*/charts/
+*.tgz
+
+README.md
+WORKPLAN_v1.md
+WORKPLAN_v2.md

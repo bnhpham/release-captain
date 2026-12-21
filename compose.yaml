@@ -1,0 +1,13 @@
+services:
+  llm:
+    build: { context: ., dockerfile: Dockerfile.llm }
+    image: docuscale-llm:qwen25-1.5b-q4km-91cad51
+    ports: ["127.0.0.1:8081:8080"]
+
+  api:
+    build: { context: ., dockerfile: Dockerfile.api }
+    image: docuscale-api:dev
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      LLM_URL: http://llm:8080   # "llm" = the service name above
+    depends_on: [llm]
