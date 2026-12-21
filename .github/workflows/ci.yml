@@ -1,0 +1,27 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt pytest ruff
+      - run: ruff check app tests
+      - run: pytest -q                     # tests already fake the LLM, so no model download
+      - name: Validate model manifest
+        run: python -c "import json; m=json.load(open('model-manifest.json')); [m[k] for k in ('repo','revision','filename','sha256','license')]"
+      - uses: azure/setup-helm@v4
+      - run: helm lint charts/docuscale && helm template docuscale charts/docuscale > /dev/null
+      - name: Build + smoke-test API image
+        run: |
+          docker build -f Dockerfile.api -t api:${{ github.sha }} .
+          docker run -d -p 8080:8080 api:${{ github.sha }}
+          sleep 10
+          curl -sf localhost:8080/health && curl -sf localhost:8080/version
