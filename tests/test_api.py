@@ -3,7 +3,8 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-import app.main as main
+#import app.main as main # ruff declares this as a style issue
+from app import main
 
 client = TestClient(main.app)
 
