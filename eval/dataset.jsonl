@@ -1,0 +1,15 @@
+{"id": 1, "text": "Invoice 2024-17. Total: EUR 1,250. Payment due within 30 days.", "category": "invoice", "fact": "1,250"}
+{"id": 2, "text": "INVOICE No. 88341\nBill to: Nordwind Logistics GmbH\n3x Office chairs, EUR 240.00 each\nSubtotal: EUR 720.00\nVAT 19%: EUR 136.80\nAmount due: EUR 856.80\nPlease transfer by 15 April 2025 to IBAN DE12 3456 7890.", "category": "invoice", "fact": "856.80"}
+{"id": 3, "text": "Rechnung / Invoice #A-509. Web hosting service, annual plan. Total amount payable: USD 99. Due on receipt.", "category": "invoice", "fact": "99"}
+{"id": 4, "text": "This agreement between ACME GmbH and Beta AG starts on 1 March 2025 and runs for 12 months.", "category": "contract", "fact": "12 months"}
+{"id": 5, "text": "EMPLOYMENT CONTRACT. Between Solaris Tech Ltd (the Employer) and Maria Lopez (the Employee). The Employee is hired as Data Analyst starting 1 June 2025. Annual gross salary: EUR 52,000. Notice period: 3 months. Both parties sign below.", "category": "contract", "fact": "Data Analyst"}
+{"id": 6, "text": "Lease Agreement. The landlord, Peter Klein, rents the apartment at Hauptstrasse 5, Berlin, to the tenant, Sara Weber. Monthly rent: EUR 950. The lease begins on 1 January 2026.", "category": "contract", "fact": "950"}
+{"id": 7, "text": "Hi Anna, can we move tomorrow's meeting to 3pm? Thanks, Tom", "category": "email", "fact": "3pm"}
+{"id": 8, "text": "From: lisa.meyer@example.com\nTo: team@example.com\nSubject: Office closed on Friday\n\nHello everyone, the office will be closed this Friday because of maintenance work. Please work from home. Best, Lisa", "category": "email", "fact": "Friday"}
+{"id": 9, "text": "Subject: Question about your invoice\n\nDear Mr. Brown, thank you for sending invoice 4471. Could you please tell me whether the amount already includes shipping? Kind regards, Julia Hoffmann", "category": "email", "fact": "shipping"}
+{"id": 10, "text": "Quarterly Sales Report Q3 2024. Revenue grew by 12% compared to Q2, reaching EUR 4.2 million. The strongest region was Southern Europe. Customer churn fell to 3%.", "category": "report", "fact": "12%"}
+{"id": 11, "text": "Incident Report. On 14 May at 09:20 the payment service was unavailable for 45 minutes. Root cause: an expired TLS certificate. Action taken: certificate renewed and automatic renewal enabled.", "category": "report", "fact": "certificate"}
+{"id": 12, "text": "Annual Sustainability Report 2024. Our company reduced CO2 emissions by 18% through solar panels on two factories. Next year we plan to switch the delivery fleet to electric vans.", "category": "report", "fact": "18%"}
+{"id": 13, "text": "Recipe: Pancakes. Mix 200 g flour, 2 eggs and 300 ml milk. Fry in a hot pan for 2 minutes on each side.", "category": "other", "fact": "pancake"}
+{"id": 14, "text": "Shopping list: bread, cheese, tomatoes, coffee, batteries.", "category": "other", "fact": "bread"}
+{"id": 15, "text": "Poem: The river runs past sleeping hills, the moon looks down, the night is still.", "category": "other", "fact": "river"}

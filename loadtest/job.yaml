@@ -1,0 +1,18 @@
+apiVersion: batch/v1
+kind: Job
+metadata: { name: loadtest, namespace: docuscale }
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: load
+          image: python:3.12-slim
+          command: ["sh", "-c", "pip install -q httpx==0.28.1 && python /load/load.py"]
+          env:
+            - { name: RPS, value: "0.90" }
+            - { name: DURATION, value: "600" }
+          resources: { requests: { cpu: 250m, memory: 128Mi } }
+          volumeMounts: [{ name: script, mountPath: /load }]
+      volumes: [{ name: script, configMap: { name: loadtest } }]

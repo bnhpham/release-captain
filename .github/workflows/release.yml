@@ -31,3 +31,6 @@ jobs:
           docker build -f Dockerfile.api -t $REG/api:$TAG .
           docker push $REG/api:$TAG
           bash scripts/release.sh $TAG
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: release-evidence, path: results/ }

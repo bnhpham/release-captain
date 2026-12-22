@@ -20,6 +20,7 @@ api:
   replicas: 1
   port: 8080
   servicePort: 80
+  maxInFlight: 6 # load shedding: max requests one API Pod handles at once, extra ones get 429
   resources:
     requests: { cpu: 250m, memory: 256Mi }
     limits:   { memory: 512Mi }
