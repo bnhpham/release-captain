@@ -31,6 +31,5 @@ models/
 charts/*/charts/
 *.tgz
 
-README.md
 WORKPLAN_v1.md
 WORKPLAN_v2.md
