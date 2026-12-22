@@ -1,7 +1,9 @@
 """
 Usage: python eval/run_eval.py <api-url> <release-tag>, e.g. http://localhost:8080 abc1234
 """
-import json, sys, urllib.request
+import json
+import sys
+import urllib.request
 from pathlib import Path
 
 # Pass/fail thresholds, decided BEFORE the first run (same numbers as RUBRIC.md).

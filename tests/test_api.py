@@ -102,3 +102,10 @@ def test_eval_dataset_is_valid():
 
     assert 10 <= len(rows) <= 20
     assert all(r["category"] in allowed and r["fact"] for r in rows)
+
+
+# Test Promtheus metrics endpoint
+def test_metrics_endpoint():
+    client.get("/health")
+    r = client.get("/metrics")
+    assert r.status_code == 200 and "docuscale_requests_total" in r.text
