@@ -13,7 +13,7 @@ echo "API digest: $DIGEST | known-good Helm revision: $PREV"
 # Smoke test (1 simple input)
 smoke() {
   kubectl -n $NS run smoke-$RANDOM --rm -i --restart=Never --image=curlimages/curl -- \
-    -sf -m 120 -X POST http://docuscale/process -H 'Content-Type: application/json' \
+    -sS --fail-with-body --connect-timeout 5 --retry 3 --retry-delay 2 -m 70 -X POST http://docuscale/process -H 'Content-Type: application/json' \
     -d '{"text":"Invoice 123. Total: EUR 50. Payment due in 14 days."}' | grep '"category"'
 }
 # Rollback (go back + prove it worked)
