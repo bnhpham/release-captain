@@ -1,5 +1,6 @@
 """Unit tests: the real model is replaced by a fake answer, so no 1 GB download is needed."""
 import json
+
 import httpx
 import pytest
 from fastapi.testclient import TestClient
@@ -56,24 +57,30 @@ def test_empty_text_rejected():
 # Connection errors are retried, then the request succeeds
 def test_retries_connection_errors(use_model, monkeypatch):
     monkeypatch.setattr(main, "BACKOFF_BASE", 0)
+    
     calls = []
     def handler(request):
         calls.append(1)
         if len(calls) < 3:
             raise httpx.ConnectError("down")
+        
         return httpx.Response(200, json={"choices": [{"message": {"content": '{"category": "email", "summary": "Hi."}'}}]})
+    
     use_model(httpx.MockTransport(handler))
+    
     assert client.post("/process", json={"text": "hello"}).status_code == 200
     assert len(calls) == 3
 
 
 # A slow model is NOT retried (it would double the work)
 def test_no_retry_on_read_timeout(use_model):
+    
     calls = []
     def handler(request):
         calls.append(1)
         raise httpx.ReadTimeout("slow")
     use_model(httpx.MockTransport(handler))
+
     assert client.post("/process", json={"text": "hello"}).status_code == 504
     assert len(calls) == 1
 
@@ -87,7 +94,11 @@ def test_sheds_load_when_full(monkeypatch):
 
 # Test model on eval dataset
 def test_eval_dataset_is_valid():
+
     allowed = {"invoice", "contract", "email", "report", "other"}
-    rows = [json.loads(l) for l in open("eval/dataset.jsonl") if l.strip()]
+
+    with open("eval/dataset.jsonl", encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f if line.strip()]
+
     assert 10 <= len(rows) <= 20
     assert all(r["category"] in allowed and r["fact"] for r in rows)
