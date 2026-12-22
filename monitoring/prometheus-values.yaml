@@ -1,0 +1,13 @@
+# CHART VERSION 31.3.1
+# APP VERSION v3.17.0
+alertmanager: { enabled: false }              # Grafana does the alerting
+prometheus-pushgateway: { enabled: false }
+prometheus-node-exporter: { enabled: false }  # saves resources. cAdvisor already gives Pod CPU/memory
+kube-state-metrics: { enabled: true }         # gives HPA replicas + Ready replicas
+server:
+  global: { scrape_interval: 15s }
+  retention: 2d
+  persistentVolume: { size: 5Gi }
+  resources:
+    requests: { cpu: 100m, memory: 512Mi }
+    limits: { memory: 1Gi }

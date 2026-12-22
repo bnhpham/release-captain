@@ -1,0 +1,18 @@
+# CHART VERSION 10.5.15
+# APP VERSION 12.3.1
+persistence: { enabled: false }     # everything important is loaded from Git (monitoring as code)
+resources:
+  requests: { cpu: 50m, memory: 128Mi }
+  limits: { memory: 256Mi }
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        uid: prometheus             # fixed id, so exported dashboards/alerts find it
+        type: prometheus
+        url: http://prometheus-server.monitoring.svc
+        isDefault: true
+sidecar:
+  dashboards: { enabled: true, label: grafana_dashboard }  # loads dashboards from ConfigMaps
+  alerts: { enabled: true, label: grafana_alert }          # loads alert rules from ConfigMaps
