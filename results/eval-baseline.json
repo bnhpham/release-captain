@@ -1,0 +1,181 @@
+{
+  "release": "baseline",
+  "version": {
+    "app": "7fbe21f",
+    "prompt": "process_v1",
+    "prompt_hash": "1e626e4643c8"
+  },
+  "n": 15,
+  "scores": {
+    "valid": 0.9333333333333333,
+    "category_ok": 0.8,
+    "fact_ok": 0.8
+  },
+  "passed": true,
+  "rows": [
+    {
+      "id": 1,
+      "valid": true,
+      "expected": "invoice",
+      "got": {
+        "category": "invoice",
+        "summary": "A total of EUR 1,250 is due on this invoice, with payment required within 30 days."
+      },
+      "category_ok": true,
+      "fact_ok": true
+    },
+    {
+      "id": 2,
+      "valid": true,
+      "expected": "invoice",
+      "got": {
+        "category": "invoice",
+        "summary": "Invoice for 3 office chairs, total amount due is EUR 856.80, payment due by 15 April 2025."
+      },
+      "category_ok": true,
+      "fact_ok": true
+    },
+    {
+      "id": 3,
+      "valid": true,
+      "expected": "invoice",
+      "got": {
+        "category": "invoice",
+        "summary": "Rechnung / Invoice #A-509 for a web hosting service with an annual plan, total amount payable of USD 99, due on receipt."
+      },
+      "category_ok": true,
+      "fact_ok": true
+    },
+    {
+      "id": 4,
+      "valid": true,
+      "expected": "contract",
+      "got": {
+        "category": "contract",
+        "summary": "An agreement between ACME GmbH and Beta AG begins on 1 March 2025 and lasts for 12 months."
+      },
+      "category_ok": true,
+      "fact_ok": true
+    },
+    {
+      "id": 5,
+      "valid": true,
+      "expected": "contract",
+      "got": {
+        "category": "contract",
+        "summary": "Employment contract between Solaris Tech Ltd and Maria Lopez for a Data Analyst position starting June 1, 2025 with an annual gross salary of EUR 52,000 and a 3-month notice period."
+      },
+      "category_ok": true,
+      "fact_ok": true
+    },
+    {
+      "id": 6,
+      "valid": true,
+      "expected": "contract",
+      "got": {
+        "category": "contract",
+        "summary": "A lease agreement is in place between Peter Klein and Sara Weber for an apartment at Hauptstrasse 5, Berlin, with monthly rent of EUR 950."
+      },
+      "category_ok": true,
+      "fact_ok": true
+    },
+    {
+      "id": 7,
+      "valid": true,
+      "expected": "email",
+      "got": {
+        "category": "email",
+        "summary": "Request to reschedule a meeting for tomorrow at 3pm."
+      },
+      "category_ok": true,
+      "fact_ok": true
+    },
+    {
+      "id": 8,
+      "valid": true,
+      "expected": "email",
+      "got": {
+        "category": "email",
+        "summary": "Office will be closed on Friday due to maintenance work."
+      },
+      "category_ok": true,
+      "fact_ok": true
+    },
+    {
+      "id": 9,
+      "valid": true,
+      "expected": "email",
+      "got": {
+        "category": "invoice",
+        "summary": "Customer asks if invoice amount includes shipping."
+      },
+      "category_ok": false,
+      "fact_ok": true
+    },
+    {
+      "id": 10,
+      "valid": true,
+      "expected": "report",
+      "got": {
+        "category": "report",
+        "summary": "Revenue grew by 12% in Q3 2024, reaching EUR 4.2 million, with Southern Europe being the strongest region and customer churn falling to 3%."
+      },
+      "category_ok": true,
+      "fact_ok": true
+    },
+    {
+      "id": 11,
+      "valid": true,
+      "expected": "report",
+      "got": {
+        "category": "other",
+        "summary": "Incident report on payment service outage due to expired TLS certificate, resolved by renewing and enabling automatic renewal."
+      },
+      "category_ok": false,
+      "fact_ok": true
+    },
+    {
+      "id": 12,
+      "valid": true,
+      "expected": "report",
+      "got": {
+        "category": "report",
+        "summary": "The company reports a 18% reduction in CO2 emissions through solar panels and plans to switch delivery fleets to electric vans next year."
+      },
+      "category_ok": true,
+      "fact_ok": true
+    },
+    {
+      "id": 13,
+      "valid": false,
+      "expected": "other",
+      "got": {
+        "error": "HTTP Error 502: Bad Gateway"
+      },
+      "category_ok": false,
+      "fact_ok": false
+    },
+    {
+      "id": 14,
+      "valid": true,
+      "expected": "other",
+      "got": {
+        "category": "other",
+        "summary": "A shopping list for groceries."
+      },
+      "category_ok": true,
+      "fact_ok": false
+    },
+    {
+      "id": 15,
+      "valid": true,
+      "expected": "other",
+      "got": {
+        "category": "other",
+        "summary": "A descriptive poem about a serene night scene."
+      },
+      "category_ok": true,
+      "fact_ok": false
+    }
+  ]
+}
