@@ -5,7 +5,12 @@ spec:
   replicas: {{ .Values.api.replicas }}
   selector: { matchLabels: { app: docuscale } }   # DO NOT CHANGE
   template:
-    metadata: { labels: { app: docuscale } }
+    metadata: #{ labels: { app: docuscale } }
+      labels: { app: docuscale }
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: {{ .Values.llm.port | quote }}
+        prometheus.io/path: "/metrics"
     spec:
       containers:
         - name: api

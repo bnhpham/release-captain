@@ -3,16 +3,25 @@ Web API for this project
 """
 
 import asyncio
+import contextvars
 import hashlib
 import json
 import os
 import random
 import time
+import uuid
 from pathlib import Path
 from typing import Literal
 
 import httpx
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request, Response
+from prometheus_client import (
+    CONTENT_TYPE_LATEST,
+    Counter,
+    Gauge,
+    Histogram,
+    generate_latest,
+    )
 from pydantic import BaseModel, Field, ValidationError
 
 LLM_URL = os.getenv("LLM_URL", "http://127.0.0.1:8081")
@@ -27,6 +36,10 @@ PROMPT_HASH = hashlib.sha256(PROMPT.encode()).hexdigest()[:12]
 app = FastAPI(title="DocuScale")
 
 
+# ===================================================
+# Pydantic Schemas
+# ===================================================
+
 class ProcessRequest(BaseModel):
     text: str = Field(min_length=1, max_length=4000)
 
@@ -35,6 +48,66 @@ class ProcessResult(BaseModel):
     category: Literal["invoice", "contract", "email", "report", "other"]
     summary: str
 
+
+# ===================================================
+# Prometheus metrics
+# ===================================================
+
+REQUESTS = Counter("docuscale_requests_total", "API requests", ["route", "status_class"])
+DURATION = Histogram("docuscale_request_duration_seconds", "API request duration", ["route"],
+                     buckets=(0.5, 1, 2, 5, 10, 20, 30, 60))
+INFERENCE = Histogram("docuscale_inference_duration_seconds", "Time waiting for the LLM",
+                      buckets=(0.5, 1, 2, 5, 10, 20, 30, 60))
+RETRIES = Counter("docuscale_llm_retries_total", "Retries towards the LLM")
+IN_FLIGHT = Gauge("docuscale_in_flight_requests", "Requests being worked on now")
+IN_FLIGHT.set_function(lambda: in_flight)          # reads the existing in_flight variable
+
+ROUTES = {"/process", "/health", "/version"}       # fixed list = no cardinality explosion
+ERROR_CATEGORY = {429: "shed", 502: "invalid_output", 503: "model_unavailable", 504: "timeout"}
+ctx = contextvars.ContextVar("ctx")                # per-request notebook (holds the retry count)
+
+
+@app.get("/metrics")
+def metrics():
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
+
+
+@app.middleware("http")
+async def observe(request: Request, call_next):
+    """Runs around EVERY request: measures it and writes one JSON log line."""
+    if request.url.path == "/metrics":
+        return await call_next(request)
+    
+    rid = request.headers.get("x-request-id") or uuid.uuid4().hex[:12]
+    info = {"retries": 0}
+    ctx.set(info)
+    route = request.url.path if request.url.path in ROUTES else "other"
+    start, status = time.monotonic(), 500
+    
+    try:
+        response = await call_next(request)
+        status = response.status_code
+        response.headers["x-request-id"] = rid
+        return response
+    finally:
+        took = time.monotonic() - start
+        REQUESTS.labels(route, f"{status // 100}xx").inc()
+        DURATION.labels(route).observe(took)
+        
+        if route == "/process":                    # don't log health probes (noise)
+            print(json.dumps({
+                "request_id": rid,
+                "status": status,
+                "duration_s": round(took, 3),
+                "retries": info["retries"],
+                "error": ERROR_CATEGORY.get(status, "internal" if status >= 500 else None),
+                "app_version": os.getenv("APP_VERSION", "dev"),
+                "prompt_hash": PROMPT_HASH,
+            }), flush=True)
+
+# ===================================================
+# HTTP requests
+# ===================================================
 
 @app.get("/health")
 def health():
@@ -49,18 +122,23 @@ def version():
 async def call_llm(body: dict) -> httpx.Response:
     """Ask the model. Retry only errors where the model surely did no work yet."""
     deadline = time.monotonic() + DEADLINE
+    
     for attempt in range(MAX_ATTEMPTS):
         retry_after = None
         try:
             timeout = httpx.Timeout(deadline - time.monotonic(), connect=2)
+            
             async with httpx.AsyncClient(timeout=timeout) as client:
                 r = await client.post(f"{LLM_URL}/v1/chat/completions", json=body)
+            
             if r.status_code != 503:               # 503 = model still loading -> retryable
                 r.raise_for_status()
                 return r
+            
             retry_after = r.headers.get("Retry-After")
         except (httpx.ConnectError, httpx.ConnectTimeout):
             pass                                   # never reached the model -> safe to retry
+        
         # A ReadTimeout is NOT caught here on purpose: the model may still be working.
         if retry_after and retry_after.isdigit():
             wait = float(retry_after)
@@ -68,8 +146,12 @@ async def call_llm(body: dict) -> httpx.Response:
             wait = random.uniform(0, BACKOFF_BASE * 2**attempt)   # exponential backoff + jitter
         if attempt == MAX_ATTEMPTS - 1 or time.monotonic() + wait >= deadline:
             break
-        print(f"retry {attempt + 1} in {wait:.1f}s", flush=True)
+        
+        RETRIES.inc()
+        ctx.get({"retries": 0})["retries"] += 1
+        
         await asyncio.sleep(wait)
+    
     raise HTTPException(503, "Model unavailable, try again later", headers={"Retry-After": "5"})
 
 
@@ -88,8 +170,10 @@ async def process(req: ProcessRequest):
             "max_tokens": 100,
             "response_format": {"type": "json_object"},
         }
+
         try:
-            r = await call_llm(body)
+            with INFERENCE.time():
+                r = await call_llm(body)
         # If the model is too slow (not retried: it may still be working)
         except httpx.TimeoutException:
             raise HTTPException(504, "Model took too long")

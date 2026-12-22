@@ -10,7 +10,12 @@ spec:
   {{- end }}
   selector: { matchLabels: { app: llm } }      # DO NOT CHANGE: selectors can't be edited later
   template:
-    metadata: { labels: { app: llm } }
+    metadata: #{ labels: { app: llm } }
+      labels: { app: llm }
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: {{ .Values.llm.port | quote }}
+        prometheus.io/path: "/metrics"
     spec:
       containers:
         - name: llm
@@ -29,6 +34,9 @@ spec:
             periodSeconds: 30
             timeoutSeconds: 5
             failureThreshold: 5
+          # Same as CMD in Dockerfile.llm + --metrics (keep both in sync!)
+          args: ["-m", "/models/qwen2.5-1.5b-instruct-q4_k_m.gguf", "--host", "0.0.0.0", "--port", "{{ .Values.llm.port }}",
+                 "-c", "1024", "-t", "2", "-np", "1", "--metrics"]
 ---
 apiVersion: v1
 kind: Service
