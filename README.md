@@ -1,12 +1,12 @@
 # Self-Hosted MLOps Pipeline on Google Kubernetes Engine
 
-This repo demonstrates how to run and release a scalable LLM application with an automated MLOps pipeline. The example app sorts short documents into categories and summarizes them using a self-hosted LLM (Qwen2.5-1.5B-Instruct on llama.cpp). It runs on Google Kubernetes Engine (GKE) and adds LLM pods automatically when load goes up. Every push to the main branch is tested and released automatically, and a release that fails its checks is rolled back. Prometheus and Grafana monitor the system and send alerts.
+This repo demonstrates how to run and release a scalable LLM application with an automated MLOps pipeline. The example app sorts short documents into categories and summarizes them using a self-hosted LLM (Qwen2.5-1.5B-Instruct on llama.cpp). It runs on the Google Kubernetes Engine (GKE) and adds LLM pods automatically when load goes up. Every push to the main branch is tested and released automatically, and a release that fails its checks is rolled back. Prometheus and Grafana monitor the system and send alerts.
 
 ## Key Features
 
 - **API**: FastAPI app ([app/main.py](app/main.py)) with `POST /process`, `/health`, `/version` and `/metrics`.
 - **LLM**: llama.cpp server with the pinned Qwen2.5-1.5B GGUF model ([Dockerfile.llm](Dockerfile.llm), [model-manifest.json](model-manifest.json)).
-- **Kubernetes + Helm**: Helm chart in [charts/docuscale/](charts/docuscale/). An HPA runs 1–3 LLM Pods and adds one when CPU goes above 65 %.
+- **Kubernetes + Helm**: Helm chart in [charts/docuscale/](charts/docuscale/). An HPA runs 1–3 LLM pods and adds one when CPU goes above 65 %.
 - **Google Cloud Platform**: GKE cluster, Artifact Registry for the images and Workload Identity so GitHub can deploy without a key file.
 - **Continuous Integration**: [ci.yml](.github/workflows/ci.yml) runs ruff, pytest and helm lint, then builds the API image and smoke-tests it.
 - **Continuous Delivery**: [release.yml](.github/workflows/release.yml) and [scripts/release.sh](scripts/release.sh) run *build --> helm upgrade --> smoke test --> eval gate (post-deploy/online)*. If a step fails, they roll back automatically.
@@ -16,7 +16,7 @@ This repo demonstrates how to run and release a scalable LLM application with an
 
 ## System Architecture
 
-<img src="assets/system_architecture.jpg" alt="System architecture">
+<img src="assets/system_architecture.jpg?" alt="System architecture">
 
 A user sends a document to the API, the API asks the LLM, and Prometheus collects metrics from both. A developer's `git push` starts GitHub Actions, which builds the image, deploys it with Helm and rolls back if a check fails.
 
@@ -41,7 +41,7 @@ sha256sum models/qwen2.5-1.5b-instruct-q4_k_m.gguf   # must match sha256 in mode
 
 ### 3. Create the cluster and the registry
 
-Each LLM Pod needs 2 CPU and 4 GiB of memory, so pick nodes large enough for 3 of them.
+Each LLM pod needs 2 CPU and 4 GiB of memory, so pick nodes large enough for 3 of them.
 
 ```bash
 gcloud config set project <PROJECT_ID>
