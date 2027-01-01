@@ -9,7 +9,7 @@ spec:
       labels: { app: docuscale }
       annotations:
         prometheus.io/scrape: "true"
-        prometheus.io/port: {{ .Values.llm.port | quote }}
+        prometheus.io/port: {{ .Values.api.port | quote }}
         prometheus.io/path: "/metrics"
     spec:
       containers:
@@ -19,6 +19,14 @@ spec:
             - { name: LLM_URL, value: "http://llm:{{ .Values.llm.port }}" }
             - { name: APP_VERSION, value: {{ .Values.api.version | quote }} }
             - { name: MAX_IN_FLIGHT, value: {{ .Values.api.maxInFlight | quote }} }
+            - { name: LLM_MODEL, value: {{ .Values.llm.modelVersion | quote }} }
+            - { name: QDRANT_URL, value: {{ .Values.rag.qdrantUrl | quote }} }
+            - { name: COLLECTION, value: {{ .Values.rag.collection | quote }} }
+            - { name: EMBED_MODEL, value: {{ .Values.rag.embedModel | quote }} }
+            - { name: TOP_K, value: {{ .Values.rag.topK | quote }} }
+            - { name: MAX_HOPS, value: {{ .Values.rag.maxHops | quote }} }
+            - { name: PLANNER_PROMPT, value: {{ .Values.rag.plannerPrompt | quote }} }
+            - { name: ANSWER_PROMPT, value: {{ .Values.rag.answerPrompt | quote }} }
           ports: [{ containerPort: {{ .Values.api.port }} }]
           resources: {{- toYaml .Values.api.resources | nindent 12 }}
           readinessProbe:

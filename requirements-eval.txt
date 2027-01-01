@@ -1,0 +1,7 @@
+mlflow==3.19.0
+ragas==0.4.4
+rouge-score==0.1.2
+nltk==3.10.4
+datasets==5.2.0
+matplotlib==3.11.2
+instructor[anthropic]==1.18.0

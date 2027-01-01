@@ -7,5 +7,12 @@ models/.cache
 .github
 charts
 k8s
+.env
+.env.*
+
+mlflow.db
+mlruns/
+mlartifacts/
+
 README.md
 WORKPLAN_*.md

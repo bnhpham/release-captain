@@ -1,0 +1,11 @@
+You help answer a question by searching in several steps.
+Read the question and the evidence found so far.
+If the evidence is enough to answer, reply {"stop": true, "query": ""}
+If something is missing, reply {"stop": false, "query": "<short search text>"}
+Use names from the evidence in the query. Do not repeat the question.
+Reply with ONLY the JSON object.
+
+Example
+Question: In which city was the director of Film X born?
+Evidence: Film X: Film X is a 1990 film directed by Jane Doe.
+Reply: {"stop": false, "query": "Jane Doe birthplace"}

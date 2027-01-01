@@ -1,0 +1,529 @@
+{
+  "mlflow_run_id": "ff32a69f57844b868a6dfc143032d285",
+  "passed": false,
+  "thresholds": {
+    "recall_at_4": 0.6,
+    "answer_relevancy": 0.5,
+    "faithfulness": 0.5
+  },
+  "scores": {
+    "mrr": 0.7,
+    "recall_at_1": 0.35,
+    "precision_at_1": 0.7,
+    "ndcg_at_1": 0.7,
+    "recall_at_2": 0.65,
+    "precision_at_2": 0.65,
+    "ndcg_at_2": 0.6613147192765458,
+    "recall_at_4": 0.65,
+    "precision_at_4": 0.325,
+    "ndcg_at_4": 0.6613147192765458,
+    "hop1_mrr": 0.7,
+    "hop1_recall_at_1": 0.35,
+    "hop1_precision_at_1": 0.7,
+    "hop1_ndcg_at_1": 0.7,
+    "hop1_recall_at_2": 0.65,
+    "hop1_precision_at_2": 0.65,
+    "hop1_ndcg_at_2": 0.6613147192765458,
+    "hop1_recall_at_4": 0.65,
+    "hop1_precision_at_4": 0.325,
+    "hop1_ndcg_at_4": 0.6613147192765458,
+    "rouge1": 0.47973856209150323,
+    "rouge2": 0.2552380952380952,
+    "rougeL": 0.47973856209150323,
+    "meteor": 0.43871386630532977,
+    "answer_relevancy": 0.37456001438048686,
+    "faithfulness": 0.725,
+    "corpus_bleu2": 0.25054430719779697,
+    "answer_relevancy_valid": 10,
+    "faithfulness_valid": 10
+  },
+  "version": {
+    "app": "dev",
+    "prompt": "process_v1",
+    "prompt_hash": "1e626e4643c8",
+    "rag": {
+      "llm": "qwen25-1.5b-q4km-91cad51",
+      "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "collection": "hotpot_minilm_v1",
+      "top_k": 2,
+      "max_hops": 2,
+      "planner_prompt": "planner_v1",
+      "answer_prompt": "answer_v1",
+      "prompt_hash": "c8f1ca262496"
+    }
+  },
+  "question_ids": [
+    "5a7a06935542990198eaf050",
+    "5a879ab05542996e4f30887e",
+    "5a8d7341554299441c6b9fe5",
+    "5a82171f5542990a1d231f4a",
+    "5a84dd955542997b5ce3ff79",
+    "5a7e36045542991319bc9440",
+    "5adf44985542993a75d2646d",
+    "5a832c3455429954d2e2ec41",
+    "5a7d0db955429909bec76924",
+    "5a89372855429951533612e6"
+  ],
+  "rows": [
+    {
+      "id": "5a7a06935542990198eaf050",
+      "question": "Which magazine was started first Arthur's Magazine or First for Women?",
+      "reference": "Arthur's Magazine",
+      "answer": "Arthur's Magazine",
+      "error": null,
+      "hops": [
+        {
+          "query": "Which magazine was started first Arthur's Magazine or First for Women?",
+          "retrieved": [
+            "5a7a06935542990198eaf050:5",
+            "5a7a06935542990198eaf050:7"
+          ]
+        }
+      ],
+      "contexts": [
+        "Arthur's Magazine: Arthur's Magazine (1844\u20131846) was an American literary periodical published in Philadelphia in the 19th century. Edited by T.S. Arthur, it featured work by Edgar A. Poe, J.H. Ingraham, Sarah Josepha Hale, Thomas G. Spear, and others. In May 1846 it was merged into \"Godey's Lady's Book\".",
+        "First for Women: First for Women is a woman's magazine published by Bauer Media Group in the USA. The magazine was started in 1989. It is based in Englewood Cliffs, New Jersey. In 2011 the circulation of the magazine was 1,310,696 copies."
+      ],
+      "mrr": 1.0,
+      "recall_at_1": 0.5,
+      "precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_2": 1.0,
+      "precision_at_2": 1.0,
+      "ndcg_at_2": 1.0,
+      "recall_at_4": 1.0,
+      "precision_at_4": 0.5,
+      "ndcg_at_4": 1.0,
+      "hop1_mrr": 1.0,
+      "hop1_recall_at_1": 0.5,
+      "hop1_precision_at_1": 1.0,
+      "hop1_ndcg_at_1": 1.0,
+      "hop1_recall_at_2": 1.0,
+      "hop1_precision_at_2": 1.0,
+      "hop1_ndcg_at_2": 1.0,
+      "hop1_recall_at_4": 1.0,
+      "hop1_precision_at_4": 0.5,
+      "hop1_ndcg_at_4": 1.0,
+      "rouge1": 1.0,
+      "rouge2": 1.0,
+      "rougeL": 1.0,
+      "meteor": 0.9814814814814815,
+      "answer_relevancy": 0.995291719734538,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "5a879ab05542996e4f30887e",
+      "question": "The Oberoi family is part of a hotel company that has a head office in what city?",
+      "reference": "Delhi",
+      "answer": "Delhi.",
+      "error": null,
+      "hops": [
+        {
+          "query": "The Oberoi family is part of a hotel company that has a head office in what city?",
+          "retrieved": [
+            "5a879ab05542996e4f30887e:1",
+            "5a879ab05542996e4f30887e:6"
+          ]
+        }
+      ],
+      "contexts": [
+        "Oberoi family: The Oberoi family is an Indian family that is famous for its involvement in hotels, namely through The Oberoi Group.",
+        "The Oberoi Group: The Oberoi Group is a hotel company with its head office in Delhi. Founded in 1934, the company owns and/or operates 30+ luxury hotels and two river cruise ships in six countries, primarily under its Oberoi Hotels & Resorts and Trident Hotels brands."
+      ],
+      "mrr": 1.0,
+      "recall_at_1": 0.5,
+      "precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_2": 1.0,
+      "precision_at_2": 1.0,
+      "ndcg_at_2": 1.0,
+      "recall_at_4": 1.0,
+      "precision_at_4": 0.5,
+      "ndcg_at_4": 1.0,
+      "hop1_mrr": 1.0,
+      "hop1_recall_at_1": 0.5,
+      "hop1_precision_at_1": 1.0,
+      "hop1_ndcg_at_1": 1.0,
+      "hop1_recall_at_2": 1.0,
+      "hop1_precision_at_2": 1.0,
+      "hop1_ndcg_at_2": 1.0,
+      "hop1_recall_at_4": 1.0,
+      "hop1_precision_at_4": 0.5,
+      "hop1_ndcg_at_4": 1.0,
+      "rouge1": 1.0,
+      "rouge2": 0.0,
+      "rougeL": 1.0,
+      "meteor": 0.5,
+      "answer_relevancy": 0.18005051000206437,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "5a8d7341554299441c6b9fe5",
+      "question": "Musician and satirist Allie Goertz wrote a song about the \"The Simpsons\" character Milhouse, who Matt Groening named after who?",
+      "reference": "President Richard Nixon",
+      "answer": "Yes. Matt Groening named Milhouse van Houten after President Richard Nixon's middle name.",
+      "error": null,
+      "hops": [
+        {
+          "query": "Musician and satirist Allie Goertz wrote a song about the \"The Simpsons\" character Milhouse, who Matt Groening named after who?",
+          "retrieved": [
+            "5a8d7341554299441c6b9fe5:3",
+            "5a8d7341554299441c6b9fe5:4"
+          ]
+        }
+      ],
+      "contexts": [
+        "Allie Goertz: Allison Beth \"Allie\" Goertz (born March 2, 1991) is an American musician. Goertz is known for her satirical songs based on various pop culture topics. Her videos are posted on YouTube under the name of Cossbysweater. Subjects of her songs have included the film \"The Room\", the character Milhouse from the television show \"The Simpsons\", and the game Dungeons & Dragons. Her style has been compared to that of Bo Burnham. In December 2015, Goertz released a concept album based on the Adult Swim series \"Rick and Morty\", \"Sad Dance Songs\", with the album's cover emulating the animation and logo of the series. The album was made possible through Kickstarter. She is co-host of Everything's Coming Up Podcast, a Simpsons-focused podcast along with Julia Prescott.",
+        "Milhouse Van Houten: Milhouse Mussolini van Houten is a fictional character featured in the animated television series \"The Simpsons\", voiced by Pamela Hayden, and created by Matt Groening who named the character after President Richard Nixon's middle name. Later in the series, it is revealed that Milhouse's middle name is \"Mussolini.\""
+      ],
+      "mrr": 1.0,
+      "recall_at_1": 0.5,
+      "precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_2": 1.0,
+      "precision_at_2": 1.0,
+      "ndcg_at_2": 1.0,
+      "recall_at_4": 1.0,
+      "precision_at_4": 0.5,
+      "ndcg_at_4": 1.0,
+      "hop1_mrr": 1.0,
+      "hop1_recall_at_1": 0.5,
+      "hop1_precision_at_1": 1.0,
+      "hop1_ndcg_at_1": 1.0,
+      "hop1_recall_at_2": 1.0,
+      "hop1_precision_at_2": 1.0,
+      "hop1_ndcg_at_2": 1.0,
+      "hop1_recall_at_4": 1.0,
+      "hop1_precision_at_4": 0.5,
+      "hop1_ndcg_at_4": 1.0,
+      "rouge1": 0.35294117647058826,
+      "rouge2": 0.2666666666666667,
+      "rougeL": 0.35294117647058826,
+      "meteor": 0.7181571815718159,
+      "answer_relevancy": 0.5602098953550391,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "5a82171f5542990a1d231f4a",
+      "question": " What nationality was James Henry Miller's wife?",
+      "reference": "American",
+      "answer": "Australian",
+      "error": null,
+      "hops": [
+        {
+          "query": " What nationality was James Henry Miller's wife?",
+          "retrieved": [
+            "5a82171f5542990a1d231f4a:7",
+            "5a82171f5542990a1d231f4a:9"
+          ]
+        }
+      ],
+      "contexts": [
+        "June Miller: June Miller (January 7 or 28, 1902 \u2013 February 1, 1979) was the much-written-about second wife of Henry Miller.",
+        "Jim Miller (Australian footballer, born 1919): James Henry Miller (born 30 May 1919) is a former Australian rules footballer in the Victorian Football League (VFL)."
+      ],
+      "mrr": 0.0,
+      "recall_at_1": 0.0,
+      "precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_2": 0.0,
+      "precision_at_2": 0.0,
+      "ndcg_at_2": 0.0,
+      "recall_at_4": 0.0,
+      "precision_at_4": 0.0,
+      "ndcg_at_4": 0.0,
+      "hop1_mrr": 0.0,
+      "hop1_recall_at_1": 0.0,
+      "hop1_precision_at_1": 0.0,
+      "hop1_ndcg_at_1": 0.0,
+      "hop1_recall_at_2": 0.0,
+      "hop1_precision_at_2": 0.0,
+      "hop1_ndcg_at_2": 0.0,
+      "hop1_recall_at_4": 0.0,
+      "hop1_precision_at_4": 0.0,
+      "hop1_ndcg_at_4": 0.0,
+      "rouge1": 0.0,
+      "rouge2": 0.0,
+      "rougeL": 0.0,
+      "meteor": 0.0,
+      "answer_relevancy": 0.28742913924760133,
+      "faithfulness": 0.0
+    },
+    {
+      "id": "5a84dd955542997b5ce3ff79",
+      "question": "Cadmium Chloride is slightly soluble in this chemical, it is also called what?",
+      "reference": "alcohol",
+      "answer": "Water.",
+      "error": null,
+      "hops": [
+        {
+          "query": "Cadmium Chloride is slightly soluble in this chemical, it is also called what?",
+          "retrieved": [
+            "5a84dd955542997b5ce3ff79:0",
+            "5a84dd955542997b5ce3ff79:9"
+          ]
+        }
+      ],
+      "contexts": [
+        "Cadmium chloride: Cadmium chloride is a white crystalline compound of cadmium and chlorine, with the formula CdCl. It is a hygroscopic solid that is highly soluble in water and slightly soluble in alcohol. Although it is considered to be ionic, it has considerable covalent character to its bonding. The crystal structure of cadmium chloride (described below), composed of two-dimensional layers of ions, is a reference for describing other crystal structures. Also known are CdCl\u2022HO and CdCl\u20225HO.",
+        "Chloride: The chloride ion is the anion (negatively charged ion) Cl. It is formed when the element chlorine (a halogen) gains an electron or when a compound such as hydrogen chloride is dissolved in water or other polar solvents. Chloride salts such as sodium chloride are often very soluble in water. It is an essential electrolyte located in all body fluids responsible for maintaining acid/base balance, transmitting nerve impulses and regulating fluid in and out of cells. Less frequently, the word \"chloride\" may also form part of the \"common\" name of chemical compounds in which one or more chlorine atoms are covalently bonded. For example, methyl chloride, with the standard name chloromethane (see IUPAC books) is an organic compound with a covalent C\u2212Cl bond in which the chlorine is not an anion."
+      ],
+      "mrr": 1.0,
+      "recall_at_1": 0.5,
+      "precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_2": 0.5,
+      "precision_at_2": 0.5,
+      "ndcg_at_2": 0.6131471927654584,
+      "recall_at_4": 0.5,
+      "precision_at_4": 0.25,
+      "ndcg_at_4": 0.6131471927654584,
+      "hop1_mrr": 1.0,
+      "hop1_recall_at_1": 0.5,
+      "hop1_precision_at_1": 1.0,
+      "hop1_ndcg_at_1": 1.0,
+      "hop1_recall_at_2": 0.5,
+      "hop1_precision_at_2": 0.5,
+      "hop1_ndcg_at_2": 0.6131471927654584,
+      "hop1_recall_at_4": 0.5,
+      "hop1_precision_at_4": 0.25,
+      "hop1_ndcg_at_4": 0.6131471927654584,
+      "rouge1": 0.0,
+      "rouge2": 0.0,
+      "rougeL": 0.0,
+      "meteor": 0.0,
+      "answer_relevancy": 0.3351934223606993,
+      "faithfulness": 0.0
+    },
+    {
+      "id": "5a7e36045542991319bc9440",
+      "question": "Which tennis player won more Grand Slam titles, Henri Leconte or Jonathan Stark?",
+      "reference": "Jonathan Stark",
+      "answer": "Jonathan Stark",
+      "error": null,
+      "hops": [
+        {
+          "query": "Which tennis player won more Grand Slam titles, Henri Leconte or Jonathan Stark?",
+          "retrieved": [
+            "5a7e36045542991319bc9440:2",
+            "5a7e36045542991319bc9440:5"
+          ]
+        }
+      ],
+      "contexts": [
+        "Henri Leconte: Henri Leconte (born 4 July 1963) is a former French professional tennis player. He reached the men's singles final at the French Open in 1988, won the French Open men's doubles title in 1984, and helped France win the Davis Cup in 1991. Leconte's career-high singles ranking was world No. 5.",
+        "Jonathan Stark (tennis): Jonathan Stark (born April 3, 1971) is a former professional tennis player from the United States. During his career he won two Grand Slam doubles titles (the 1994 French Open Men's Doubles and the 1995 Wimbledon Championships Mixed Doubles). Stark reached the World No. 1 doubles ranking in 1994."
+      ],
+      "mrr": 1.0,
+      "recall_at_1": 0.5,
+      "precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_2": 1.0,
+      "precision_at_2": 1.0,
+      "ndcg_at_2": 1.0,
+      "recall_at_4": 1.0,
+      "precision_at_4": 0.5,
+      "ndcg_at_4": 1.0,
+      "hop1_mrr": 1.0,
+      "hop1_recall_at_1": 0.5,
+      "hop1_precision_at_1": 1.0,
+      "hop1_ndcg_at_1": 1.0,
+      "hop1_recall_at_2": 1.0,
+      "hop1_precision_at_2": 1.0,
+      "hop1_ndcg_at_2": 1.0,
+      "hop1_recall_at_4": 1.0,
+      "hop1_precision_at_4": 0.5,
+      "hop1_ndcg_at_4": 1.0,
+      "rouge1": 1.0,
+      "rouge2": 1.0,
+      "rougeL": 1.0,
+      "meteor": 0.9375,
+      "answer_relevancy": 0.19171863587067506,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "5adf44985542993a75d2646d",
+      "question": "Which genus of moth in the world's seventh-largest country contains only one species?",
+      "reference": "Crambidae",
+      "answer": "Parectropis, 2023, Nepita, yes.",
+      "error": null,
+      "hops": [
+        {
+          "query": "Which genus of moth in the world's seventh-largest country contains only one species?",
+          "retrieved": [
+            "5adf44985542993a75d2646d:6",
+            "5adf44985542993a75d2646d:5"
+          ]
+        }
+      ],
+      "contexts": [
+        "Parectropis: Parectropis is a genus in the geometer moth family (Geometridae). A small Old World genus, it contains only a good dozen species altogether, though new ones are still being discovered. Only one species (\"P. similaria\") is found in Europe; most others live in Asia though some occur in Africa.",
+        "Nepita: Nepita is a genus of moth in the family Arctiidae. The genus consists of only one species, Nepita conferta, which can be found in India and Sri Lanka. The species commonly called footman moth."
+      ],
+      "mrr": 0.0,
+      "recall_at_1": 0.0,
+      "precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_2": 0.0,
+      "precision_at_2": 0.0,
+      "ndcg_at_2": 0.0,
+      "recall_at_4": 0.0,
+      "precision_at_4": 0.0,
+      "ndcg_at_4": 0.0,
+      "hop1_mrr": 0.0,
+      "hop1_recall_at_1": 0.0,
+      "hop1_precision_at_1": 0.0,
+      "hop1_ndcg_at_1": 0.0,
+      "hop1_recall_at_2": 0.0,
+      "hop1_precision_at_2": 0.0,
+      "hop1_ndcg_at_2": 0.0,
+      "hop1_recall_at_4": 0.0,
+      "hop1_precision_at_4": 0.0,
+      "hop1_ndcg_at_4": 0.0,
+      "rouge1": 0.0,
+      "rouge2": 0.0,
+      "rougeL": 0.0,
+      "meteor": 0.0,
+      "answer_relevancy": 0.6102205481690964,
+      "faithfulness": 0.25
+    },
+    {
+      "id": "5a832c3455429954d2e2ec41",
+      "question": "Who was once considered the best kick boxer in the world, however he has been involved in a number of controversies relating to his \"unsportsmanlike conducts\" in the sport and crimes of violence outside of the ring.",
+      "reference": "Badr Hari",
+      "answer": "Badr Hari, 8 December 1984, 2007-2008.",
+      "error": null,
+      "hops": [
+        {
+          "query": "Who was once considered the best kick boxer in the world, however he has been involved in a number of controversies relating to his \"unsportsmanlike conducts\" in the sport and crimes of violence outside of the ring.",
+          "retrieved": [
+            "5a832c3455429954d2e2ec41:4",
+            "5a832c3455429954d2e2ec41:6"
+          ]
+        }
+      ],
+      "contexts": [
+        "Badr Hari: Badr Hari (Arabic: \u0628\u062f\u0631 \u0647\u0627\u0631\u064a\u200e \u200e ; born 8 December 1984) is a Moroccan-Dutch super heavyweight kickboxer from Amsterdam, fighting out of Mike's Gym in Oostzaan. He is a former K-1 Heavyweight champion (2007\u20142008), It's Showtime Heavyweight world champion (2009-2010) and \"K-1 World Grand Prix 2009\" finalist. Hari has been a prominent figure in the world of kickboxing and was once considered the best kickboxer in the world, however he has been involved in a number of controversies relating to his \"unsportsmanlike conducts\" in the sport and crimes of violence outside of the ring.",
+        "Global Fighting Championship: Global Fighting Championship (also known as GFC) was a UAE-based kickboxing and mixed martial arts (MMA) event. Fighters from around world on the roster include Badr Hari, Peter Aerts, Peter Graham, Dewey Cooper, Zabit Samedov. It was considered as one of the biggest kickboxing and MMA promotion in Middle East.<ref name=\"Emirates 24/7\"> </ref>"
+      ],
+      "mrr": 1.0,
+      "recall_at_1": 0.5,
+      "precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_2": 1.0,
+      "precision_at_2": 1.0,
+      "ndcg_at_2": 1.0,
+      "recall_at_4": 1.0,
+      "precision_at_4": 0.5,
+      "ndcg_at_4": 1.0,
+      "hop1_mrr": 1.0,
+      "hop1_recall_at_1": 0.5,
+      "hop1_precision_at_1": 1.0,
+      "hop1_ndcg_at_1": 1.0,
+      "hop1_recall_at_2": 1.0,
+      "hop1_precision_at_2": 1.0,
+      "hop1_ndcg_at_2": 1.0,
+      "hop1_recall_at_4": 1.0,
+      "hop1_precision_at_4": 0.5,
+      "hop1_ndcg_at_4": 1.0,
+      "rouge1": 0.4444444444444445,
+      "rouge2": 0.2857142857142857,
+      "rougeL": 0.4444444444444445,
+      "meteor": 0.75,
+      "answer_relevancy": 0.5289990346195594,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "5a7d0db955429909bec76924",
+      "question": "The Dutch-Belgian television series that \"House of Anubis\" was based on first aired in what year?",
+      "reference": "2006",
+      "answer": "2006",
+      "error": null,
+      "hops": [
+        {
+          "query": "The Dutch-Belgian television series that \"House of Anubis\" was based on first aired in what year?",
+          "retrieved": [
+            "5a7d0db955429909bec76924:0",
+            "5a7d0db955429909bec76924:8"
+          ]
+        }
+      ],
+      "contexts": [
+        "House of Anubis: House of Anubis is a mystery television series developed for Nickelodeon based on the Dutch-Belgian television series \"Het Huis Anubis\". The series was created by Hans Bourlon and Gert Verhulst and premiered on Nickelodeon on 1 January 2011 in the United States and on 25 February 2011 in the United Kingdom. The series is the first series from the network to be filmed outside the United States and the first telenovela-format series for the network. The show aired from 1 January 2011 to 17 June 2013.",
+        "Het Huis Anubis: Het Huis Anubis (\"The House of Anubis\") is a Belgian-Dutch children's television drama created by Studio 100 and Nickelodeon, airing in the Netherlands and Flanders. It first aired in September 2006 and the last episode was broadcast on December 4, 2009. The show was a huge success in the Benelux, despite the show's low budget for the first two seasons."
+      ],
+      "mrr": 1.0,
+      "recall_at_1": 0.5,
+      "precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_2": 1.0,
+      "precision_at_2": 1.0,
+      "ndcg_at_2": 1.0,
+      "recall_at_4": 1.0,
+      "precision_at_4": 0.5,
+      "ndcg_at_4": 1.0,
+      "hop1_mrr": 1.0,
+      "hop1_recall_at_1": 0.5,
+      "hop1_precision_at_1": 1.0,
+      "hop1_ndcg_at_1": 1.0,
+      "hop1_recall_at_2": 1.0,
+      "hop1_precision_at_2": 1.0,
+      "hop1_ndcg_at_2": 1.0,
+      "hop1_recall_at_4": 1.0,
+      "hop1_precision_at_4": 0.5,
+      "hop1_ndcg_at_4": 1.0,
+      "rouge1": 1.0,
+      "rouge2": 0.0,
+      "rougeL": 1.0,
+      "meteor": 0.5,
+      "answer_relevancy": 0.05648723844559569,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "5a89372855429951533612e6",
+      "question": "What is the length of the track where the 2013 Liqui Moly Bathurst 12 Hour was staged?",
+      "reference": "6.213 km long",
+      "answer": "No information provided.",
+      "error": null,
+      "hops": [
+        {
+          "query": "What is the length of the track where the 2013 Liqui Moly Bathurst 12 Hour was staged?",
+          "retrieved": [
+            "5a89372855429951533612e6:9",
+            "5a89372855429951533612e6:7"
+          ]
+        }
+      ],
+      "contexts": [
+        "2014 Liqui Moly Bathurst 12 Hour: The 2014 Liqui Moly Bathurst 12 Hour was an endurance race for a variety of GT and touring car classes, including: GT3 cars, GT4 cars and Group 3E Series Production Cars. The event, which was staged at the Mount Panorama Circuit, near Bathurst, in New South Wales, Australia on 9 February 2014, was the twelfth running of the Bathurst 12 Hour.",
+        "2015 Liqui Moly Bathurst 12 Hour: The 2015 Liqui Moly Bathurst 12 Hour was an endurance race for a variety of GT and touring car classes, including: GT3 cars, GT4 cars and Group 3E Series Production Cars. The event, which was staged at the Mount Panorama Circuit, near Bathurst, in New South Wales, Australia on 8 February 2015, was the thirteenth running of the Bathurst 12 Hour."
+      ],
+      "mrr": 0.0,
+      "recall_at_1": 0.0,
+      "precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_2": 0.0,
+      "precision_at_2": 0.0,
+      "ndcg_at_2": 0.0,
+      "recall_at_4": 0.0,
+      "precision_at_4": 0.0,
+      "ndcg_at_4": 0.0,
+      "hop1_mrr": 0.0,
+      "hop1_recall_at_1": 0.0,
+      "hop1_precision_at_1": 0.0,
+      "hop1_ndcg_at_1": 0.0,
+      "hop1_recall_at_2": 0.0,
+      "hop1_precision_at_2": 0.0,
+      "hop1_ndcg_at_2": 0.0,
+      "hop1_recall_at_4": 0.0,
+      "hop1_precision_at_4": 0.0,
+      "hop1_ndcg_at_4": 0.0,
+      "rouge1": 0.0,
+      "rouge2": 0.0,
+      "rougeL": 0.0,
+      "meteor": 0.0,
+      "answer_relevancy": 0.0,
+      "faithfulness": 1.0
+    }
+  ]
+}

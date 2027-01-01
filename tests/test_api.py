@@ -1,4 +1,6 @@
-"""Unit tests: the real model is replaced by a fake answer, so no 1 GB download is needed."""
+"""
+Unit tests: the real model is replaced by a fake answer, so no 1 GB download is needed.
+"""
 import json
 
 import httpx

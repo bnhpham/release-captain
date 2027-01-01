@@ -10,12 +10,12 @@ env:
 jobs:
   release:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -r requirements.txt pytest && pytest -q
+      - run: pip install -r requirements.txt -r requirements-eval.txt pytest && pytest -q
       - uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: ${{ vars.WIF_PROVIDER }}
@@ -25,6 +25,10 @@ jobs:
         with: { cluster_name: docuscale, location: europe-west1-b }
       - uses: azure/setup-helm@v4
       - name: Build and push API image (tag = short Git SHA)
+        env:
+          JUDGE_KEY: ${{ secrets.JUDGE_KEY }}
+          JUDGE_MODEL: ${{ vars.JUDGE_MODEL }}
+          MLFLOW_TRACKING_URI: sqlite:///mlflow.db
         run: |
           TAG=${GITHUB_SHA::7}
           gcloud auth configure-docker europe-west1-docker.pkg.dev --quiet
@@ -33,4 +37,9 @@ jobs:
           bash scripts/release.sh $TAG
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: release-evidence, path: results/ }
+        with:
+          name: release-evidence
+          path: |
+            results/
+            mlflow.db
+            mlruns/

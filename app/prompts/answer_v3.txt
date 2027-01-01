@@ -1,0 +1,9 @@
+Answer the question using ONLY the evidence.
+Reply with ONLY this JSON:
+{"sentence": "<one full sentence that answers the question and repeats its key words>", "answer": "<only the name, date, number, yes or no from that sentence>"}
+
+Example
+Question: In which city was the director of Film X born?
+Evidence: Film X: Film X is a 1990 film directed by Jane Doe.
+Jane Doe: Jane Doe was born in Oslo.
+Reply: {"sentence": "The director of Film X, Jane Doe, was born in the city of Oslo.", "answer": "Oslo"}

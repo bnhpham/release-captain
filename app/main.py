@@ -24,6 +24,8 @@ from prometheus_client import (
     )
 from pydantic import BaseModel, Field, ValidationError
 
+from app import rag
+
 LLM_URL = os.getenv("LLM_URL", "http://127.0.0.1:8081")
 MAX_IN_FLIGHT = int(os.getenv("MAX_IN_FLIGHT", "6"))   # max requests this Pod works on at once
 DEADLINE = float(os.getenv("DEADLINE_SECONDS", "60"))  # total time per request, retries included
@@ -62,7 +64,7 @@ RETRIES = Counter("docuscale_llm_retries_total", "Retries towards the LLM")
 IN_FLIGHT = Gauge("docuscale_in_flight_requests", "Requests being worked on now")
 IN_FLIGHT.set_function(lambda: in_flight)          # reads the existing in_flight variable
 
-ROUTES = {"/process", "/health", "/version"}       # fixed list = no cardinality explosion
+ROUTES = {"/process", "/rag/ask", "/health", "/version"}       # fixed list = no cardinality explosion
 ERROR_CATEGORY = {429: "shed", 502: "invalid_output", 503: "model_unavailable", 504: "timeout"}
 ctx = contextvars.ContextVar("ctx")                # per-request notebook (holds the retry count)
 
@@ -94,7 +96,7 @@ async def observe(request: Request, call_next):
         REQUESTS.labels(route, f"{status // 100}xx").inc()
         DURATION.labels(route).observe(took)
         
-        if route == "/process":                    # don't log health probes (noise)
+        if route in ("/process", "/rag/ask"):   # don't log health probes (noise)
             print(json.dumps({
                 "request_id": rid,
                 "status": status,
@@ -104,6 +106,7 @@ async def observe(request: Request, call_next):
                 "app_version": os.getenv("APP_VERSION", "dev"),
                 "prompt_hash": PROMPT_HASH,
             }), flush=True)
+
 
 # ===================================================
 # HTTP requests
@@ -116,7 +119,10 @@ def health():
 
 @app.get("/version")
 def version():
-    return {"app": os.getenv("APP_VERSION", "dev"), "prompt": "process_v1", "prompt_hash": PROMPT_HASH}
+    return {"app": os.getenv("APP_VERSION", "dev"),
+            "prompt": "process_v1",
+            "prompt_hash": PROMPT_HASH,
+            "rag": rag.CONFIG}
 
 
 async def call_llm(body: dict) -> httpx.Response:
@@ -187,5 +193,69 @@ async def process(req: ProcessRequest):
         # If model output is invalid
         except (json.JSONDecodeError, TypeError, ValidationError):
             raise HTTPException(502, f"Model returned invalid output: {answer}")
+    finally:
+        in_flight -= 1
+
+
+# ===================================================
+# RAG
+# ===================================================
+
+class RagRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=500)
+    question_id: str = Field(min_length=1, max_length=64)
+
+
+class Source(BaseModel):
+    id: str
+    title: str
+    text: str
+    score: float
+
+
+class Hop(BaseModel):
+    query: str
+    retrieved: list[str]
+
+
+class RagAnswer(BaseModel):
+    answer: str
+    sentence: str                                  # full-sentence version of the answer
+    sources: list[Source]
+    hops: list[Hop]
+    stop_reason: str
+
+
+async def ask_llm(system: str, user: str, as_json: bool) -> str:
+    body = {"messages": [{"role": "system", "content": system},
+                         {"role": "user", "content": user}],
+            "temperature": 0,
+            "max_tokens": rag.CONFIG["max_tokens"]}
+    
+    if as_json:
+        body["response_format"] = {"type": "json_object"}
+    
+    try:
+        with INFERENCE.time():
+            r = await call_llm(body) # reuses retries and timeout implemented before
+    except httpx.TimeoutException:
+        raise HTTPException(504, "Model took too long")
+    except httpx.HTTPError as e:
+        raise HTTPException(503, f"Model server error: {e!r}")
+    
+    return r.json()["choices"][0]["message"]["content"].strip()
+
+
+@app.post("/rag/ask", response_model=RagAnswer)
+async def rag_ask(req: RagRequest):
+    global in_flight
+    
+    if in_flight >= MAX_IN_FLIGHT:
+        raise HTTPException(429, "Too busy, try again later", headers={"Retry-After": "5"})
+    
+    in_flight += 1
+
+    try:
+        return await rag.run(req.question, req.question_id, ask_llm)
     finally:
         in_flight -= 1
