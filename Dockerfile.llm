@@ -10,4 +10,4 @@ LABEL model.repo="Qwen/Qwen2.5-1.5B-Instruct-GGUF" \
 COPY models/qwen2.5-1.5b-instruct-q4_k_m.gguf /models/
 
 # The base image's ENTRYPOINT is llama-server; we only pass its arguments.
-CMD ["-m", "/models/qwen2.5-1.5b-instruct-q4_k_m.gguf", "--host", "0.0.0.0", "--port", "8080", "-c", "1024", "-t", "2", "-np", "1"]
+CMD ["-m", "/models/qwen2.5-1.5b-instruct-q4_k_m.gguf", "--host", "0.0.0.0", "--port", "8080", "-c", "4096", "-t", "2", "-np", "1"]

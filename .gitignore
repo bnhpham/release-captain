@@ -31,5 +31,11 @@ models/
 charts/*/charts/
 *.tgz
 
+# MLflow
+mlflow.db
+mlruns/
+mlartifacts/
+
 WORKPLAN_v1.md
 WORKPLAN_v2.md
+WORKPLAN_v3.md

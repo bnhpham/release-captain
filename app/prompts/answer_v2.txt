@@ -1,0 +1,4 @@
+Answer the question using ONLY the evidence.
+Reply with the shortest possible answer: a name, a date, a number, yes or no.
+No explanation.
+First find the evidence sentence that contains the answer, then copy the answer from it.

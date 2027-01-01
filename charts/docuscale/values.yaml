@@ -13,6 +13,7 @@ llm:
     min: 1
     max: 3
     cpu: 65 # scale up when average CPU is above 65% of the request (CPU used ÷ CPU requested)
+  ctx: 4096
 
 api:
   version: "0.2.0"
@@ -22,5 +23,14 @@ api:
   servicePort: 80
   maxInFlight: 6 # load shedding: max requests one API Pod handles at once, extra ones get 429
   resources:
-    requests: { cpu: 250m, memory: 256Mi }
-    limits:   { memory: 512Mi }
+    requests: { cpu: 250m, memory: 512Mi }
+    limits:   { memory: 1Gi }
+
+rag:
+  qdrantUrl: http://qdrant:6333
+  collection: hotpot_minilm_v1
+  embedModel: sentence-transformers/all-MiniLM-L6-v2
+  topK: 2
+  maxHops: 2
+  plannerPrompt: planner_v2
+  answerPrompt: answer_v3
